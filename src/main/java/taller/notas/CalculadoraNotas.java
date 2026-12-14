@@ -22,10 +22,12 @@ public class CalculadoraNotas {
         return Math.round(promedio * 100.0) / 100.0;
     }
 
-    /** Devuelve APROBADO, SUPLETORIO o REPROBADO según el promedio. */
+    /** Devuelve EXCELENTE, APROBADO, SUPLETORIO o REPROBADO según el promedio. */
     public String determinarEstado(Estudiante e) {
         double promedio = calcularPromedio(e);
-        if (promedio >= NOTA_APROBACION) {
+        if (promedio >= 9.0) {
+            return "EXCELENTE";
+        } else if (promedio >= NOTA_APROBACION) {
             return "APROBADO";
         } else if (promedio >= NOTA_SUPLETORIO) {
             return "SUPLETORIO";
